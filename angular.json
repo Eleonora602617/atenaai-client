@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "atenaai.client": {
+    "atenaai-client": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/atenaai.client",
+            "outputPath": "dist/atenaai-client",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": [
@@ -25,13 +25,22 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "*",
+                "input": "node_modules/ngx-sirio-lib/source/img",
+                "output": "assets/img/"
+              }
             ],
+
             "styles": [
+              "node_modules/ngx-sirio-lib/source/styles.min.css",
               "src/styles.scss"
             ],
+
             "scripts": []
           },
           "configurations": {
@@ -65,10 +74,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "atenaai.client:build:production"
+              "browserTarget": "atenaai-client:build:production"
             },
             "development": {
-              "browserTarget": "atenaai.client:build:development"
+              "browserTarget": "atenaai-client:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +85,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "atenaai.client:build"
+            "browserTarget": "atenaai-client:build"
           }
         },
         "test": {
@@ -90,9 +99,15 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "*",
+                "input": "node_modules/ngx-sirio-lib/source/img",
+                "output": "assets/img/"
+              }
             ],
             "styles": [
+              "node_modules/ngx-sirio-lib/source/styles.min.css",
               "src/styles.scss"
             ],
             "scripts": []
