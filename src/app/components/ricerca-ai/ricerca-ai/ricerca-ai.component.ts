@@ -12,7 +12,7 @@ import { AppRoutingModule } from "src/app/app-routing.module";
 })
 export class RicercaAiComponent {
 
-
+ 
 urlCardLink: string = '../../usage-quickstart/library-setup';
 
 }
